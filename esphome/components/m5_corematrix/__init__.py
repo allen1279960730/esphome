@@ -45,6 +45,8 @@ FINAL_VALIDATE_SCHEMA = spi.final_validate_device_schema(
 
 
 async def to_code(config: ConfigType) -> None:
+    # Component setup and on_boot both run after the logger installs its ISR.
+    cg.add(m5_corematrix_ns.prepare_usb_serial_jtag(), prepend=True)
     esp32.require_fatfs()
     esp32.include_builtin_idf_component("esp_driver_sdspi")
     esp32.include_builtin_idf_component("sdmmc")

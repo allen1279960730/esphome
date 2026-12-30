@@ -3,11 +3,23 @@
 #include "esphome/core/log.h"
 #include <algorithm>
 #include <cmath>
+#ifdef USE_LOGGER_UART_SELECTION_USB_SERIAL_JTAG
+#include "hal/usb_serial_jtag_ll.h"
+#endif
 
 namespace esphome::m5_corematrix {
 static const char *const TAG = "m5_corematrix";
 static constexpr uint8_t PM_POWER = 0x06, IO_OUT = 0x05, PWM3 = 0x1F;
 static constexpr uint8_t SD = 1, SOUND = 2, CHG_PROG = 4, PANEL = 8;
+
+void prepare_usb_serial_jtag() {
+#ifdef USE_LOGGER_UART_SELECTION_USB_SERIAL_JTAG
+  // On C61 the SOF interrupt enable can survive a USB reset. The IDF serial ISR
+  // handles RX/TX only, so a pending SOF can starve the tick and trip the IWDT.
+  // Mask only this interrupt; the connection monitor still polls the raw bit.
+  usb_serial_jtag_ll_disable_intr_mask(USB_SERIAL_JTAG_INTR_SOF);
+#endif
+}
 
 // Register values are shared by several independent supplies. Never turn a failed
 // read into an all-zero base for a write, especially on the CPU's DCDC rail.

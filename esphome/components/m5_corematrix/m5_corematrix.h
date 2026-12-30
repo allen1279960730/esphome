@@ -17,6 +17,8 @@
 
 namespace esphome::m5_corematrix {
 
+void prepare_usb_serial_jtag();
+
 class CoreMatrix final : public Component {
  public:
   CoreMatrix(i2c::I2CBus *bus, uint8_t pm1_address, uint8_t ioe1_address, spi::SPIComponent *spi, uint8_t cs_pin,
