@@ -11,9 +11,7 @@ from . import tm1680_ns
 DEPENDENCIES = ["i2c"]
 CONF_POWER_SWITCH = "power_switch"
 
-MatrixDisplay = tm1680_ns.class_(
-    "MatrixDisplay", display.DisplayBuffer, i2c.I2CDevice
-)
+MatrixDisplay = tm1680_ns.class_("MatrixDisplay", display.DisplayBuffer, i2c.I2CDevice)
 
 CONFIG_SCHEMA = (
     display.FULL_DISPLAY_SCHEMA.extend(
